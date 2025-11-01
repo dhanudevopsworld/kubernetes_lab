@@ -1,0 +1,30 @@
+apiVersion: v1              # Kubernetes API version for Pod
+kind: Pod                   # Type of object - Pod
+metadata:
+  labels:
+    app: nodeapp            # Label used for Service selector
+  name: nodeapp             # Pod name
+  namespace: dhanur-test     # Namespace where the Pod will be created
+spec:
+  containers:
+  - image: dhanudevops1991/nodejs-app:v1.0
+    name: nodeapp
+    ports:
+    - containerPort: 3000      # Port exposed inside the container (app port)
+---    
+
+# ===============================
+# SERVICE DEFINITION
+# ===============================
+apiVersion: v1              # Kubernetes API version for Service
+kind: Service               # Type of object - Service
+metadata:
+  name: nodeappsvc          # Service name
+  namespace: dhanur-test     # Namespace same as Pod
+spec:
+  type: ClusterIP           # Service type - internal access only (within cluster)
+  selector:
+    app: nodeapp            # Matches Pod's label "app: nodeapp"
+  ports:
+  - port: 80                # Port exposed by the Service (internal port)
+    targetPort: 3000        # Port on the container (Pod) to route traffic to
